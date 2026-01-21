@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verity DEX - Private Decentralized Exchange</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #00bcd4 0%, #8bc34a 50%, #cddc39 100%);
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .icon { height: 50px; width: 50px; }
+        .text-logo { height: 40px; }
+        
+        .connect-btn {
+            background: linear-gradient(135deg, #00bcd4, #8bc34a);
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 195, 74, 0.3);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+        }
+        
+        .swap-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.8em;
+            background: linear-gradient(135deg, #00bcd4, #8bc34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .token-input {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .amount-input {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            width: 60%;
+            outline: none;
+        }
+        
+        .token-selector {
+            background: rgba(139, 195, 74, 0.1);
+            border: 1px solid rgba(139, 195, 74, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #8bc34a;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .swap-arrow {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 2em;
+            color: #8bc34a;
+        }
+        
+        .swap-button {
+            width: 100%;
+            background: linear-gradient(135deg, #00bcd4, #8bc34a);
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .swap-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 195, 74, 0.3);
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+        }
+        
+        .privacy-badge {
+            background: rgba(139, 195, 74, 0.2);
+            color: #8bc34a;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            border: 1px solid rgba(139, 195, 74, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-item {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .feature-item:last-child { border-bottom: none; }
+        
+        .feature-label { color: #999; }
+        .feature-value { color: #8bc34a; font-weight: bold; }
+        
+        @media (max-width: 968px) {
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <img src="favicon.ico" alt="Verity" class="icon">
+                <img src="verity-logo.png" alt="Verity DEX" class="text-logo">
+            </div>
+            <button class="connect-btn">Connect Wallet</button>
+        </header>
+
+        <div class="main-content">
+            <div class="swap-card">
+                <h2 class="card-title">🔄 Swap</h2>
+                
+                <div class="privacy-badge">
+                    🔒 All Swaps are Private
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-label">You Pay</div>
+                    <div class="token-input">
+                        <input type="number" class="amount-input" placeholder="0.0" value="100">
+                        <div class="token-selector">
+                            <span>VTY</span>
+                            <span>▼</span>
+                        </div>
+                    </div>
+                    <div class="input-label" style="margin-top: 10px; color: #666;">Balance: 500,000 VTY</div>
+                </div>
+                
+                <div class="swap-arrow">↓</div>
+                
+                <div class="input-group">
+                    <div class="input-label">You Receive</div>
+                    <div class="token-input">
+                        <input type="number" class="amount-input" placeholder="0.0" value="0.0024" readonly>
+                        <div class="token-selector">
+                            <span>Select Token</span>
+                            <span>▼</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="swap-button">Swap Tokens (Coming Soon)</button>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(0, 188, 212, 0.1); border-radius: 10px; border: 1px solid rgba(0, 188, 212, 0.2);">
+                    <div style="color: #00bcd4; font-size: 0.9em;">
+                        💡 <strong>Private Swaps:</strong> All DEX trades are fully shielded. Amounts and counterparties remain private.
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-card">
+                    <h3 class="card-title">DEX Features</h3>
+                    
+                    <div class="feature-item">
+                        <span class="feature-label">Protocol</span>
+                        <span class="feature-value">AMM</span>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-label">Privacy</span>
+                        <span class="feature-value">🔒 Full</span>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-label">Swap Fee</span>
+                        <span class="feature-value">0.3%</span>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-label">Max Hops</span>
+                        <span class="feature-value">4</span>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <span class="feature-label">Settlement</span>
+                        <span class="feature-value">5 seconds</span>
+                    </div>
+                </div>
+                
+                <div class="info-card" style="margin-top: 20px;">
+                    <h3 class="card-title">How It Works</h3>
+                    
+                    <div style="color: #ccc; line-height: 1.8; font-size: 0.95em;">
+                        <p style="margin-bottom: 15px;">
+                            <strong style="color: #8bc34a;">1. Select Tokens</strong><br>
+                            Choose which tokens to swap
+                        </p>
+                        
+                        <p style="margin-bottom: 15px;">
+                            <strong style="color: #8bc34a;">2. Enter Amount</strong><br>
+                            Specify how much to trade
+                        </p>
+                        
+                        <p style="margin-bottom: 15px;">
+                            <strong style="color: #8bc34a;">3. Private Swap</strong><br>
+                            Transaction is fully shielded
+                        </p>
+                        
+                        <p>
+                            <strong style="color: #8bc34a;">4. Instant Settlement</strong><br>
+                            Confirmed in ~5 seconds
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
